@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const home = defineType({
   name: 'home',
@@ -13,6 +13,12 @@ export const home = defineType({
     defineField({
       name: 'description',
       type: 'text',
+    }),
+    defineField({
+      name: 'activities',
+      type: 'array',
+      description: 'Sections on the home page. Drag to reorder.',
+      of: [defineArrayMember({type: 'activity'})],
     }),
   ],
   preview: {

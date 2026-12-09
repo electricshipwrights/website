@@ -60,10 +60,9 @@ export type Program = {
     };
   };
   link?: { url: string; title?: string };
-  activities?: Array<Activity>;
+  activities?: Array<Pick<Activity, "name">>;
   iconUrl?: string;
   iconAlt?: string;
-  activity?: string;
   hasContent?: boolean;
   hasPage?: boolean;
 };
@@ -72,26 +71,26 @@ type Programs = Array<Program>;
 
 type ProgramsResponse = { data: Programs };
 
-export async function fetchPrograms(filterForPage = false): Promise<ProgramsResponse> {
-  const data = await sanityFetch<Programs>({ query: programsQuery(undefined, filterForPage) });
+export async function fetchPrograms(): Promise<ProgramsResponse> {
+  const data = await sanityFetch<Programs>({ query: programsQuery() });
 
   return { data };
 }
 
-export async function fetchProgram(slug?: string): Promise<ProgramsResponse> {
-  const data = await sanityFetch<Programs>({ query: programsQuery(slug) });
+export async function fetchProgram(slug: string): Promise<ProgramsResponse> {
+  const data = await sanityFetch<Programs>({ query: programsQuery(slug), params: { slug } });
 
   return { data };
 }
 
 type Activity = {
-  _id: string;
+  _key: string;
   name: string;
   description: string;
-  programs: Array<Program>;
+  programs: Array<Program | null> | null;
 };
 
-type Activities = Array<Activity>;
+type Activities = Array<Activity> | null;
 
 type ActivitiesResponse = { data: Activities };
 
@@ -149,7 +148,7 @@ export type Update = {
 type UpdatesResponse = { data: Array<Update> };
 
 export async function fetchUpdates(programId: string): Promise<UpdatesResponse> {
-  const data = await sanityFetch<Array<Update>>({ query: updatesQuery(programId) });
+  const data = await sanityFetch<Array<Update>>({ query: updatesQuery(), params: { programId } });
 
   return { data };
 }

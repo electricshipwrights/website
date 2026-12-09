@@ -9,7 +9,7 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, {schemaType}
         S.view
           .component(DocumentsPane)
           .options({
-            query: `*[(_type == "activity") && references($id)]`,
+            query: `*[_type == "home" && references($id)]`,
             params: {id: `_id`},
             options: {perspective: 'drafts'},
           })

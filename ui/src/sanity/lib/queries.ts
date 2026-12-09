@@ -18,14 +18,16 @@ export const homepageQuery = () => {
   }`;
 };
 
+const HOME_ACTIVITIES = `*[_type=="home"][0].activities`;
+
 /**
  *
  * @returns
  */
-export const programsQuery = (slug?: string, filterForPage?: boolean) => {
+export const programsQuery = (slug?: string) => {
   if (slug) {
     return `
-    *[_type=="program"${slug ? ` && slug.current == "${slug}"` : ""}]{
+    *[_type=="program" && slug.current == $slug]{
       ...,
       "iconUrl": icon.asset->url,
       "iconAlt": icon.asset->altText,
@@ -40,32 +42,19 @@ export const programsQuery = (slug?: string, filterForPage?: boolean) => {
           }
         }
       },
-      "activities": *[_type=="activity" && references(^._id)]{
-        ...
+      "activities": ${HOME_ACTIVITIES}[^._id in programs[]._ref]{
+        name
       }
     }`;
   }
 
-  let query = "";
-  if (filterForPage) {
-    query += `&& defined(*[_type=="activity" && references(^._id)][0])`;
-  }
-
   return `
-  *[_type=="program" && defined(*[_type=="activity" && references(^._id)][0]) ${query}]{
+  *[_type=="program" && _id in ${HOME_ACTIVITIES}[].programs[]._ref]{
     _id,
     name,
-    description,
-    _lastUpdated,
     slug,
     link,
     "hasPage": (defined(link.url) || count(content[_type != "block" || count(children[text != ""]) > 0]) > 0),
-    "iconUrl": icon.asset->url,
-    "iconAlt": icon.asset->altText,
-    "activity": *[_type=="activity" && references(^._id)][0].name,
-    "image": image.asset->{
-      ...
-    },
   }`;
 };
 
@@ -75,8 +64,8 @@ export const programsQuery = (slug?: string, filterForPage?: boolean) => {
  */
 export const activitiesQuery = () => {
   return `
-  *[_type=="activity"]{
-    _id,
+  ${HOME_ACTIVITIES}[]{
+    _key,
     name,
     description,
     programs[]-> {
@@ -108,9 +97,9 @@ export const resourcesQuery = () => {
   }`;
 };
 
-export const updatesQuery = (programId: string) => {
+export const updatesQuery = () => {
   return `
-  *[_type == "update" && program._ref == "${programId}"] | order(date desc) {
+  *[_type == "update" && program._ref == $programId] | order(date desc) {
     _id,
     title,
     content,

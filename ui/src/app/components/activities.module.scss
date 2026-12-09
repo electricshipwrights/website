@@ -35,6 +35,16 @@
   display: block;
 }
 
+.program__placeholder {
+  display: block;
+  box-sizing: border-box;
+  width: 144px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: var(--ocean-fog-blue);
+  border: 1px solid var(--black);
+}
+
 .program__overlay {
   position: absolute;
   inset: 0;

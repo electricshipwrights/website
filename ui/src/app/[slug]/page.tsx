@@ -44,7 +44,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const { data } = await fetchPrograms(true);
+  const { data } = await fetchPrograms();
 
   return data
     .filter((program: Program) => !program.link?.url)
@@ -121,7 +121,12 @@ export default async function Page({
           )}
         </div>
         <section className={styles.footer} style={{ gridColumn: "span 2" }}>
-          <h6><Link href="/" className={styles["programs-link"]}><LeftArrowIcon size="1.5rem" />Back</Link></h6>
+          <h6>
+            <Link href="/" className={styles["programs-link"]}>
+              <LeftArrowIcon size="1.5rem" />
+              Back
+            </Link>
+          </h6>
           <h6>
             Updated{" "}
             <time dateTime={program._updatedAt}>

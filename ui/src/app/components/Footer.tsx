@@ -13,7 +13,7 @@ export default async function Footer() {
           <h6>Site</h6>
           <nav className={styles.sitemap}>
             <p className="font-acumin-regular">
-              <Link href="/">Electric Shipwrights Society</Link>, formerly Rising Tide Research Foundation</p>
+              <Link href="/">Electric Shipwrights Society</Link>, formerly Rising Tide Research Foundation.</p>
           </nav>
 
           <p className="font-acumin-regular">
